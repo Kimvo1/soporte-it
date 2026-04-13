@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimvo Tech Pro — Soporte Técnico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #252535;
+    --accent: #38bdf8;
+    --accent2: #5b6bff;
+    --text: #e8e8f0;
+    --muted: #7070a0;
+    --glow: rgba(0, 229, 160, 0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .logo-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.55rem 1.3rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .nav-cta:hover {
+    background: #fff;
+    box-shadow: 0 0 24px var(--glow);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rem 5% 5rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91,107,255,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+  .hero-orb2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+    bottom: 0; left: 5%;
+    pointer-events: none;
+  }
+
+  /* Layout dos columnas */
+  .hero-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .hero-content {
+    position: relative;
+    text-align: left;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 4.5vw, 4.2rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-title .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.85;
+    margin: 1.6rem 0 0;
+    max-width: 480px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  /* ─── HERO PANEL DERECHO ─── */
+  .hero-panel {
+    position: relative;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .hero-panel-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-panel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+  }
+
+  .panel-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .panel-title::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  .panel-service-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .panel-service-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .panel-service-item:last-child { border-bottom: none; }
+
+  .panel-service-item:hover .psi-name { color: var(--accent); }
+
+  .psi-left {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .psi-icon {
+    width: 32px; height: 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .psi-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .psi-badge {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  .psi-badge.verde {
+    background: rgba(0,229,160,0.1);
+    color: #00e5a0;
+    border: 1px solid rgba(0,229,160,0.25);
+  }
+
+  .psi-badge.azul {
+    background: rgba(56,189,248,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,0.25);
+  }
+
+  .psi-badge.morado {
+    background: rgba(91,107,255,0.12);
+    color: #8899ff;
+    border: 1px solid rgba(91,107,255,0.3);
+  }
+
+  .panel-footer {
+    margin-top: 1.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-footer-text {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .panel-footer-text strong {
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+  }
+
+  .panel-ping {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.68rem;
+    color: #00e5a0;
+  }
+
+  .panel-ping::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: #00e5a0;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00e5a0;
+    animation: pulse 2s infinite;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    padding: 0.9rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background: #fff;
+    box-shadow: 0 0 40px var(--glow);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    padding: 0.9rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+
+  /* ─── SERVICES ─── */
+  .section {
+    padding: 6rem 5%;
+    position: relative;
+  }
+
+  .section-header {
+    margin-bottom: 4rem;
+  }
+
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.4s ease;
+  }
+
+  .service-card:hover::before { height: 100%; }
+  .service-card:hover { background: #1a1a25; }
+
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-num {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.04);
+    line-height: 1;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ─── MODALITIES ─── */
+  .modalities {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modalities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .modality-card {
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .modality-card:first-child {
+    border-right: 1px solid var(--border);
+  }
+
+  .modality-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .remote-badge {
+    background: rgba(91,107,255,0.15);
+    color: #8899ff;
+    border: 1px solid rgba(91,107,255,0.3);
+  }
+
+  .onsite-badge {
+    background: rgba(0,229,160,0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0,229,160,0.3);
+  }
+
+  .modality-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .modality-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 380px;
+  }
+
+  .modality-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .modality-list li {
+    font-size: 0.8rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .modality-list li::before {
+    content: '→';
+    color: var(--accent);
+    font-family: 'Syne', sans-serif;
+  }
+
+  .modality-bg {
+    position: absolute;
+    bottom: -30px; right: -30px;
+    font-size: 8rem;
+    opacity: 0.03;
+    pointer-events: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+  }
+
+  /* ─── PROCESS ─── */
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 24px; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), var(--accent), var(--border), transparent);
+  }
+
+  .step {
+    padding: 0 2rem;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 48px; height: 48px;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin: 0 auto 1.5rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(0,229,160,0.15);
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    padding: 8rem 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,229,160,0.06) 0%, transparent 70%);
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    max-width: 700px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+
+  .cta-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .contact-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    position: relative;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.25s;
+    min-width: 200px;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: rgba(0,229,160,0.05);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .contact-value {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-top: 0.1rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .hero-content {
+      text-align: center;
+    }
+
+    .hero-sub { margin: 1.6rem auto 0; }
+
+    .hero-actions { justify-content: center; }
+
+    .hero-stats { justify-content: center; }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      padding: 7rem 5% 4rem;
+      min-height: auto;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn-primary, .btn-secondary {
+      width: 100%;
+      max-width: 320px;
+      justify-content: center;
+    }
+
+    .hero-stats {
+      gap: 1.5rem;
+      justify-content: space-around;
+    }
+
+    .modalities-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .modality-card:first-child {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modality-card {
+      padding: 2.5rem;
+    }
+
+    .process-steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .process-steps::before { display: none; }
+
+    .step { padding: 0 1rem; }
+
+    .contact-card {
+      width: 100%;
+      max-width: 320px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      padding: 7rem 6% 4rem;
+    }
+
+    .hero-badge {
+      font-size: 0.62rem;
+      padding: 0.35rem 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 10vw, 2.4rem);
+    }
+
+    .hero-sub {
+      font-size: 0.85rem;
+    }
+
+    .hero-stats {
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .process-steps {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .section { padding: 4rem 5%; }
+
+    .service-card { padding: 2rem; }
+
+    footer {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Kimvo Tech<span style="color:var(--accent)"></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#modalidades">Modalidades</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-cta">Solicitar Servicio</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-inner">
+    <!-- COLUMNA IZQUIERDA -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="logo-dot" style="width:6px;height:6px"></span>
+        SOPORTE TÉCNICO PROFESIONAL
+      </div>
+
+     <h1 class="hero-title">
+  Ingeniería al servicio<br>
+  <span class="highlight">de su equipo.</span>
+</h1>
+
+      <p class="hero-sub">
+        Reparación de computadores y laptops, instalación de software y soporte remoto o en sitio. Diagnóstico gratis, sin sorpresas en el precio.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-primary">Agendar Ahora ↗</a>
+        <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">48h</div>
+          <div class="stat-label">TIEMPO MÁXIMO</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">DIAGNÓSTICO GRATIS</div>
+        </div>
+        <div>
+          <div class="stat-num">✓</div>
+          <div class="stat-label">GARANTÍA</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMNA DERECHA -->
+    <div class="hero-panel">
+      <div class="hero-panel-card">
+        <div class="panel-title">Servicios disponibles</div>
+
+        <ul class="panel-service-list">
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">🖥️</div>
+              <div class="psi-name">PCs de Escritorio</div>
+            </div>
+            <span class="psi-badge verde">En sitio</span>
+          </li>
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">💻</div>
+              <div class="psi-name">Portátiles / Laptops</div>
+            </div>
+            <span class="psi-badge verde">En sitio</span>
+          </li>
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">🌐</div>
+              <div class="psi-name">Soporte Remoto</div>
+            </div>
+            <span class="psi-badge azul">Remoto</span>
+          </li>
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">⚙️</div>
+              <div class="psi-name">Instalación de Software</div>
+            </div>
+            <span class="psi-badge azul">Remoto</span>
+          </li>
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">🔧</div>
+              <div class="psi-name">Mantenimiento Preventivo</div>
+            </div>
+            <span class="psi-badge verde">En sitio</span>
+          </li>
+          <li class="panel-service-item">
+            <div class="psi-left">
+              <div class="psi-icon">🛡️</div>
+              <div class="psi-name">Virus &amp; Seguridad</div>
+            </div>
+            <span class="psi-badge morado">Ambos</span>
+          </li>
+        </ul>
+
+        <div class="panel-footer">
+          <div class="panel-footer-text">Área de atención: <strong>Bogotá &amp; Mosquera</strong></div>
+          <div class="panel-ping">Disponible ahora</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section class="section reveal" id="servicios">
+  <div class="section-header">
+    <div class="section-tag">Lo que hacemos</div>
+    <h2 class="section-title">Servicios de <span style="color:var(--accent)">IT</span><br>completos</h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <div class="service-icon">🖥️</div>
+      <div class="service-name">PCs de Escritorio</div>
+      <div class="service-desc">Diagnóstico, limpieza, cambio de piezas, formateo y optimización de computadores de escritorio.</div>
+      <div class="service-tags">
+        <span class="tag">Hardware</span>
+        <span class="tag">Formateo</span>
+        <span class="tag">Mantenimiento</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <div class="service-icon">💻</div>
+      <div class="service-name">Portátiles / Laptops</div>
+      <div class="service-desc">Cambio de pantallas, teclados, baterías, tarjetas madre y diagnóstico completo de laptops.</div>
+      <div class="service-tags">
+        <span class="tag">Pantallas</span>
+        <span class="tag">Batería</span>
+        <span class="tag">Teclados</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Instalación de Software</div>
+      <div class="service-desc">Windows, Office, Adobe, antivirus, drivers y cualquier programa que necesites, activado y listo.</div>
+      <div class="service-tags">
+        <span class="tag">Windows</span>
+        <span class="tag">Office</span>
+        <span class="tag">Drivers</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <div class="service-icon">🌐</div>
+      <div class="service-name">Soporte Remoto</div>
+      <div class="service-desc">Conexión remota segura para resolver problemas sin necesidad de desplazamiento. Rápido y cómodo.</div>
+      <div class="service-tags">
+        <span class="tag">TeamViewer</span>
+        <span class="tag">AnyDesk</span>
+        <span class="tag">24h</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Mantenimiento Preventivo</div>
+      <div class="service-desc">Limpieza interna, cambio de pasta térmica, actualización de drivers y optimización del sistema.</div>
+      <div class="service-tags">
+        <span class="tag">Limpieza</span>
+        <span class="tag">Térmica</span>
+        <span class="tag">Optimización</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <div class="service-icon">🛡️</div>
+      <div class="service-name">Virus & Seguridad</div>
+      <div class="service-desc">Eliminación de malware, ransomware y virus. Configuración de antivirus y protección en tiempo real.</div>
+      <div class="service-tags">
+        <span class="tag">Antivirus</span>
+        <span class="tag">Malware</span>
+        <span class="tag">Firewall</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODALIDADES -->
+<section class="modalities section reveal" id="modalidades">
+  <div class="section-header">
+    <div class="section-tag">Cómo trabajamos</div>
+    <h2 class="section-title">Atención a tu<br><span style="color:var(--accent)">medida</span></h2>
+  </div>
+
+  <div class="modalities-grid" style="border:1px solid var(--border)">
+    <div class="modality-card">
+      <div class="modality-bg">REMOTO</div>
+      <span class="modality-badge remote-badge">◈ Modalidad Remota</span>
+      <div class="modality-title">Soporte<br>Remoto</div>
+      <div class="modality-desc">Conectamos a tu equipo de forma segura desde cualquier lugar. Sin esperas, sin desplazamientos. El problema se resuelve en minutos desde la comodidad de tu hogar u oficina.</div>
+      <ul class="modality-list">
+        <li>Instalación y configuración de software</li>
+        <li>Eliminación de virus y malware</li>
+        <li>Soporte para Windows y aplicaciones</li>
+        <li>Tiempo de respuesta: menos de 30 min</li>
+      </ul>
+    </div>
+
+    <div class="modality-card">
+      <div class="modality-bg">SITIO</div>
+      <span class="modality-badge onsite-badge">◉ Modalidad En Sitio</span>
+      <div class="modality-title">Visita<br>En Sitio</div>
+      <div class="modality-desc">Vamos directamente donde estás, ya sea tu hogar, negocio u oficina. Atención personalizada para reparaciones físicas, mantenimiento y configuraciones que requieren presencia.</div>
+      <ul class="modality-list">
+        <li>Reparación de hardware y piezas</li>
+        <li>Mantenimiento físico y limpieza</li>
+        <li>Configuración de redes y periféricos</li>
+        <li>Disponible en toda el área de Bogotá</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="section reveal" id="proceso">
+  <div class="section-header">
+    <div class="section-tag">Así es el proceso</div>
+    <h2 class="section-title">Simple, rápido<br>y <span style="color:var(--accent)">transparente</span></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Contacto</div>
+      <div class="step-desc">Escríbenos por WhatsApp o llama. Cuéntanos qué le pasa al equipo.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Diagnóstico</div>
+      <div class="step-desc">Revisamos el equipo y te enviamos un presupuesto claro sin cobros ocultos.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Reparación</div>
+      <div class="step-desc">Con tu aprobación, ejecutamos el servicio. Te mantenemos informado.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Entrega</div>
+      <div class="step-desc">Tu equipo listo, con garantía escrita sobre el servicio realizado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACTO -->
+<section class="cta-section reveal" id="contacto">
+  <div class="cta-bg"></div>
+  <div class="section-tag" style="justify-content:center;margin-bottom:1.5rem">Hablemos</div>
+  <h2 class="cta-title">¿Tu equipo tiene problemas? <span style="color:var(--accent)">Lo solucionamos hoy.</span></h2>
+  <p class="cta-sub">Diagnóstico gratuito · Respuesta rápida · Sin letra pequeña</p>
+
+  <div class="contact-grid">
+    <a href="https://wa.me/573027027684" class="contact-card" target="_blank">
+      <div class="contact-icon">📱</div>
+      <div>
+        <div class="contact-label">WhatsApp</div>
+        <div class="contact-value">+57 302 702 7684</div>
+      </div>
+    </a>
+
+    <a href="tel:+573027027684" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Llamada</div>
+        <div class="contact-value">+57 302 702 7684</div>
+      </div>
+    </a>
+
+    <a href="mailto:carvaduart@hotmail.com" class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Correo</div>
+        <div class="contact-value">carvaduart@hotmail.com</div>
+      </div>
+    </a>
+  </div>
+
+  <p style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Mosquera, Cundinamarca</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="font-size:1rem">
+    <div class="logo-dot"></div>
+    Kimvo Tech<span style="color:var(--accent)"></span>
+  </div>
+  <span>© 2026 · Soporte Técnico Profesional · Bogotá</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.service-card').forEach((card, i) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    card.style.transition = `opacity 0.5s ${i * 0.08}s ease, transform 0.5s ${i * 0.08}s ease, background 0.3s`;
+  });
+
+  const gridObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.service-card').forEach(card => {
+        card.style.opacity = '1';
+        card.style.transform = 'none';
+      });
+    }
+  }, { threshold: 0.1 });
+  gridObs.observe(document.querySelector('.services-grid'));
+</script>
+
+</body>
+</html>
